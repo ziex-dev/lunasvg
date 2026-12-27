@@ -2,8 +2,12 @@
     .name = .lunasvg,
     .fingerprint = 0xd309c0552e3061f6,
     .version = "0.0.0",
-    .minimum_zig_version = "0.17.0",
+    .minimum_zig_version = "0.18.0-dev.2031+82a9aa7f7",
     .dependencies = .{
+        .translate_c = .{
+            .url = "https://codeberg.org/ziglang/translate-c/archive/97e75c54c6a70c7edd0f80ed138c7501f7e6bfdb.tar.gz",
+            .hash = "translate_c-3.0.0-dev.5-Q_BUWrNrBwAUdJRx9GiviM-EpTLd5J3WfRCBdKTnevvD",
+        },
         .lunasvg = .{
             .url = "git+https://github.com/sammycage/lunasvg.git#470e78e2953dcf0d4b46322d64eed6ca84156fec",
             .hash = "N-V-__8AACz8FABw-raaLo8wTj8uQto1HVFMLHmSX4ntkAkW",

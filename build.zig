@@ -24,13 +24,14 @@ pub fn build(b: *std.Build) !void {
         _ = addLunasvg(b, target, optimize, .shared, lunasvg_root);
     }
 
-    const translated = b.addTranslateC(.{
-        .root_source_file = b.path("src/shims/lunasvg_c.h"),
+    const translated = @import("translate_c").Translator.init(b, b.dependency("translate_c", .{}), .{
+        .c_source_file = b.path("src/shims/lunasvg_c.h"),
         .target = target,
         .optimize = optimize,
+        .default_init = true,
     });
     translated.addIncludePath(b.path("src"));
-    const c_mod = translated.createModule();
+    const c_mod = translated.mod;
 
     const lunasvg_mod = b.addModule("lunasvg", .{
         .root_source_file = b.path("src/lunasvg.zig"),
